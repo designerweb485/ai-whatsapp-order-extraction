@@ -4,7 +4,7 @@ import type { Confidence, ExtractedOrder, OrderItem } from "./types";
 const RULE_WARNING_RE =
   /^(Price missing|Quantity missing|Customer name missing|Address missing|Phone missing|No items found)/;
 
-const PHONE_WARNING = "Phone missing, human check karein.";
+const PHONE_WARNING = "Phone missing. Please add a phone number.";
 const PHONE_MISSING_RE = /\bphone\b/i;
 
 export function roundMoney(value: number): number {
@@ -102,17 +102,17 @@ export function finalizeOrder(
     const label = item.name || `item ${index + 1}`;
     if (item.unitPrice <= 0) {
       critical = true;
-      warnings.push(`Price missing for ${label}. Human check karein.`);
+      warnings.push(`Price missing for ${label}. Please check.`);
     }
     if (item.quantity <= 0) {
       critical = true;
-      warnings.push(`Quantity missing for ${label}. Human check karein.`);
+      warnings.push(`Quantity missing for ${label}. Please check.`);
     }
   });
 
-  if (!customerName) warnings.push("Customer name missing. Human check karein.");
-  if (!address) warnings.push("Address missing. Human check karein.");
-  // Phone is optional for approval. A missing phone gives a soft warning only.
+  if (!customerName) warnings.push("Customer name missing. Please add a customer name.");
+  if (!address) warnings.push("Address missing. Please add a delivery address.");
+  // Customer name, phone and address are required before approval.
   if (!phone) warnings.push(PHONE_WARNING);
 
   for (const warning of normalizeAiWarnings(aiWarnings)) {
@@ -147,24 +147,30 @@ export function recalculateForEdit(order: ExtractedOrder, baseConfidence: Confid
 /** Returns a message when the order must not be approved yet, otherwise null. */
 export function getBlockingError(order: ExtractedOrder): string | null {
   if (order.items.length === 0) {
-    return "Items missing hain. Order approve karne se pehle item add karein.";
+    return "Items missing. Add at least one item before approving.";
   }
   if (!order.customerName.trim()) {
-    return "Customer name missing hai. Approve karne se pehle name add karein.";
+    return "Customer name missing. Add a customer name before approving.";
+  }
+  if (!order.phone.trim()) {
+    return "Phone missing. Add a phone number before approving.";
+  }
+  if (!order.address.trim()) {
+    return "Address missing. Add a delivery address before approving.";
   }
   const withoutPrice = order.items.find((item) => !(item.unitPrice > 0));
   if (withoutPrice) {
     const label = withoutPrice.name.trim();
-    return `Price missing hai${label ? ` (${label})` : ""}. Human check karein.`;
+    return `Price missing${label ? ` (${label})` : ""}. Please check.`;
   }
   const withoutQuantity = order.items.find((item) => !(item.quantity > 0));
   if (withoutQuantity) {
     const label = withoutQuantity.name.trim();
-    return `Quantity clear nahi hai${label ? ` (${label})` : ""}. Human check karein.`;
+    return `Quantity not clear${label ? ` (${label})` : ""}. Please check.`;
   }
   const withoutName = order.items.find((item) => !item.name.trim());
   if (withoutName) {
-    return "Item name missing hai. Human check karein.";
+    return "Item name missing. Please check.";
   }
   return null;
 }

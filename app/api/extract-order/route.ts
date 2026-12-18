@@ -75,7 +75,7 @@ export async function POST(request: Request) {
   // 2. Rule-based fallback so the demo always works when a key is missing or AI fails.
   const fallback = parseOrderFallback(text);
   if (fallback) {
-    // Internal log only. The demo UI does not show the extraction source.
+    // Internal log only. The UI shows a simple trust badge, not technical source details.
     console.info("[extract-order] AI unavailable, used internal fallback extraction");
     const response: ExtractionResponse = {
       order: fallback.order,
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json(
-    { error: "Order read nahi ho saka. Sample order try karein." },
+    { error: "Could not read this order. Try a sample order or add clear item names and prices." },
     { status: 422 },
   );
 }

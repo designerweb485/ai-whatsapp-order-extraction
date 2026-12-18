@@ -1,4 +1,9 @@
-import { CALL_URL, PORTFOLIO_URL } from "@/lib/links";
+import {
+  CALL_URL,
+  EMAIL_URL,
+  PORTFOLIO_CASE_STUDY_URL,
+  PORTFOLIO_URL,
+} from "@/lib/links";
 
 const PRODUCTION_STEPS = [
   {
@@ -14,7 +19,7 @@ const PRODUCTION_STEPS = [
   {
     number: "03",
     title: "AI extracts clean order data",
-    text: "AI reads the message and extracts customer, items, quantity, unit price and total.",
+    text: "AI reads the message and extracts customer, phone, address, items, quantity, unit price and total.",
   },
   {
     number: "04",
@@ -23,8 +28,8 @@ const PRODUCTION_STEPS = [
   },
   {
     number: "05",
-    title: "System records order, stock and report",
-    text: "After approval, the system saves the order and updates stock, ledger and reports.",
+    title: "System records the approved order",
+    text: "After approval, the system saves clean order data. Stock, ledger and reports connect as optional scope.",
   },
 ];
 
@@ -35,7 +40,7 @@ const CLIENT_GETS = [
   },
   {
     title: "AI extraction",
-    text: "Customer, items, quantity, price and total are pulled from each message.",
+    text: "Customer, phone, address, items, quantity, price and total are pulled from each message.",
   },
   {
     title: "Approval screen",
@@ -59,6 +64,33 @@ const HUMAN_POINTS = [
   "AI prepares the order. It never saves a final order alone.",
   "Staff edit wrong fields and approve before anything is recorded.",
   "Every order keeps a small audit trail: Received, Extracted, Approved, Recorded.",
+];
+
+const PROOF_POINTS = [
+  {
+    value: "Since 2020",
+    label: "Building production software, SaaS and ERP dashboards",
+  },
+  {
+    value: "ERP dashboard built",
+    label: "Custom ERP for inventory, sales, ledgers and daily operations",
+  },
+  {
+    value: "5-star reviews",
+    label: "Client feedback on Fiverr, Upwork and LinkedIn",
+  },
+  {
+    value: "Response within 24 hours",
+    label: "Based in Lahore, remote-first",
+  },
+];
+
+const PRICING_INCLUDES = [
+  "WhatsApp webhook setup guidance",
+  "AI extraction",
+  "Human approval screen",
+  "Order dashboard",
+  "Basic reports",
 ];
 
 export default function InfoSections() {
@@ -161,7 +193,7 @@ export default function InfoSections() {
               id="why-human-approval-title"
               className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
             >
-              AI galti kar sakta hai. Money, stock aur customer data human confirm karega.
+              AI can make mistakes. Humans confirm money, stock and customer data.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
               AI can read a message wrong, miss a price, or guess a quantity. For orders that
@@ -192,6 +224,142 @@ export default function InfoSections() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Proof strip */}
+      <section id="proof" aria-labelledby="proof-title" className="scroll-mt-24">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-300">Proof</p>
+        <h2
+          id="proof-title"
+          className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+        >
+          Built for real business workflows
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          Production delivery, clean safeguards and direct communication. Here is the short version.
+        </p>
+
+        <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {PROOF_POINTS.map((point) => (
+            <div
+              key={point.value}
+              className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+            >
+              <dt className="text-base font-bold text-white sm:text-lg">{point.value}</dt>
+              <dd className="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+                {point.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <figure className="mt-5 rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-6">
+          <blockquote className="text-sm leading-relaxed text-slate-200 sm:text-base">
+            “Muhammad Qasim Afzal is one of the most dedicated professionals I&apos;ve worked
+            with. His expertise as a full-stack developer has been instrumental in our team&apos;s
+            success.”
+          </blockquote>
+          <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 sm:text-sm">
+            <span>
+              <span className="font-semibold text-white">Iqra Anwar</span> · LinkedIn
+              Recommendation
+            </span>
+            <a
+              href={PORTFOLIO_CASE_STUDY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-indigo-300 transition hover:text-indigo-200"
+            >
+              View full case study on portfolio →
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-300">
+          Pricing
+        </p>
+        <h2
+          id="pricing-title"
+          className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl"
+        >
+          Clear scope, clear starting price
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-base">
+          Start with one workflow. You get a working flow and clean order data, not a demo that
+          stays a demo.
+        </p>
+
+        <div className="mt-6 max-w-3xl rounded-3xl border border-indigo-400/30 bg-gradient-to-br from-indigo-600/25 via-slate-900/60 to-violet-600/15 p-5 sm:p-7">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-indigo-200">
+                AI Order Workflow
+              </p>
+              <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
+                WhatsApp orders to clean dashboard data
+              </h3>
+            </div>
+            <p className="text-2xl font-bold text-emerald-300 sm:text-3xl">
+              From $500
+            </p>
+          </div>
+
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+            For businesses that receive orders on WhatsApp and want a safe AI workflow with human
+            approval before anything is recorded.
+          </p>
+
+          <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+            {PRICING_INCLUDES.map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-3 w-3"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
+            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-semibold text-white">
+              Delivery: 14 days
+            </span>
+            <span className="text-xs text-slate-400">
+              Stock, ledger and advanced reports are quoted separately.
+            </span>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href={CALL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 sm:w-auto"
+            >
+              Book a Discovery Call
+            </a>
+            <a
+              href={EMAIL_URL}
+              className="inline-flex min-h-11 items-center justify-center text-sm font-medium text-indigo-200 underline decoration-indigo-300/50 underline-offset-4 transition hover:text-white"
+            >
+              No slot suits you? Email me.
+            </a>
+          </div>
         </div>
       </section>
 
@@ -232,7 +400,7 @@ export default function InfoSections() {
             View Portfolio
           </a>
         </div>
-        <p className="mt-4 text-sm font-semibold text-white">Starting AI workflow from $500</p>
+        <p className="mt-4 text-sm font-semibold text-white">AI Order Workflow from $500</p>
         <p className="mt-1 text-xs text-slate-400">
           Based in Lahore, remote-first · Response within 24 hours
         </p>

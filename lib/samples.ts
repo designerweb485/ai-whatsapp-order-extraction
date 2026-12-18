@@ -8,17 +8,17 @@ export const SAMPLE_ORDERS: SampleOrder[] = [
   {
     id: "grocery",
     label: "Grocery order",
-    text: "Assalamualaikum, Ahmed from Lahore. 10 LED Bulb Rs 250 each, 5 Ceiling Fan Rs 1050 each. Delivery Gulberg Lahore. Total confirm kar dein.",
+    text: "Assalamualaikum, Ahmed from Lahore. 10 packs Sugar 1kg Rs 250 each, 5 bottles Cooking Oil 5L Rs 1050 each. Delivery Gulberg Lahore. Total confirm kar dein.",
   },
   {
     id: "tissue",
     label: "Tissue order",
-    text: "Demo Mart Lahore order: 20 boxes Facial Tissue 150 Sheets Rs 4500 each, 15 boxes Toilet Roll Premium Rs 3600 each. Dispatch kal subah.",
+    text: "Sara from Lahore: 20 boxes Facial Tissue 150 Sheets Rs 4500 each, 15 boxes Toilet Roll Premium Rs 3600 each. Delivery Johar Town Lahore. Dispatch kal subah.",
   },
   {
     id: "electronics",
     label: "Electronics order",
-    text: "Sara from Karachi: 2 Kitchen Towel Roll Rs 5200 each, 4 Napkin Tissue Rs 2800 each. Address Clifton Karachi.",
+    text: "Ali from Islamabad: 10 LED Bulb Rs 250 each, 5 Ceiling Fan Rs 1050 each. Address Blue Area Islamabad.",
   },
 ];
 

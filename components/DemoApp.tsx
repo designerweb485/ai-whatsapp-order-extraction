@@ -180,7 +180,7 @@ export default function DemoApp() {
     if (loading) return;
     const trimmed = text.trim();
     if (trimmed.length < 8) {
-      setError("Order read nahi ho saka. Sample order choose karein ya apna order paste karein.");
+      setError("Could not read this order. Choose a sample order or paste your own order.");
       return;
     }
 
@@ -204,7 +204,7 @@ export default function DemoApp() {
         const message =
           typeof payload.error === "string" && payload.error
             ? payload.error
-            : "Order read nahi ho saka. Sample order try karein.";
+            : "Could not read this order. Try a sample order.";
         throw new Error(message);
       }
 
@@ -220,12 +220,12 @@ export default function DemoApp() {
         baseConfidence,
       });
       setStatus("Draft");
-      setToast({ kind: "info", message: "AI ne order read kar liya. Ab human check karein." });
+      setToast({ kind: "info", message: "Order extracted. Review and confirm before saving." });
     } catch (caught) {
       setError(
         caught instanceof Error && caught.message
           ? caught.message
-          : "Order read nahi ho saka. Sample order try karein.",
+          : "Could not read this order. Try a sample order.",
       );
     } finally {
       setLoading(false);
@@ -288,7 +288,7 @@ export default function DemoApp() {
       setError(null);
       setToast({
         kind: "info",
-        message: `Yeh order pehle hi ${nextStatus === "Approved" ? "approve" : "reject"} ho chuka hai (${existing.id}). Saved list mein mojood hai.`,
+        message: `This order was already ${nextStatus === "Approved" ? "approved" : "rejected"} (${existing.id}). It is already in the saved list.`,
       });
       return null;
     }
@@ -310,11 +310,40 @@ export default function DemoApp() {
     return entry;
   };
 
+  const focusFirstMissingField = (current: ExtractedOrder) => {
+    if (current.items.length === 0) return;
+    if (!current.customerName.trim()) {
+      document.getElementById("customer-name")?.focus();
+      return;
+    }
+    if (!current.phone.trim()) {
+      document.getElementById("customer-phone")?.focus();
+      return;
+    }
+    if (!current.address.trim()) {
+      document.getElementById("customer-address")?.focus();
+      return;
+    }
+    const priceIndex = current.items.findIndex((item) => !(item.unitPrice > 0));
+    if (priceIndex >= 0) {
+      document.getElementById(`item-price-${priceIndex}`)?.focus();
+      return;
+    }
+    const quantityIndex = current.items.findIndex((item) => !(item.quantity > 0));
+    if (quantityIndex >= 0) {
+      document.getElementById(`item-qty-${quantityIndex}`)?.focus();
+      return;
+    }
+    const nameIndex = current.items.findIndex((item) => !item.name.trim());
+    if (nameIndex >= 0) document.getElementById(`item-name-${nameIndex}`)?.focus();
+  };
+
   const handleApprove = () => {
     if (!extraction || status !== "Draft") return;
     const blocking = getBlockingError(extraction.order);
     if (blocking) {
       setToast({ kind: "error", message: blocking });
+      focusFirstMissingField(extraction.order);
       return;
     }
     const entry = recordOrder("Approved");
@@ -367,7 +396,7 @@ export default function DemoApp() {
           </header>
 
           <p className="mt-3 text-sm text-slate-600">
-            WhatsApp order aa gaya hai. Sample choose karein ya apna order paste karein.
+            A simulated WhatsApp order is ready. Pick a sample or paste your own order.
           </p>
 
           <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Sample orders">
@@ -403,12 +432,12 @@ export default function DemoApp() {
               rows={7}
               maxLength={MAX_ORDER_TEXT_LENGTH}
               disabled={loading}
-              placeholder="Sample order choose karein ya apna order paste karein..."
+              placeholder="Pick a sample order or paste your own order..."
               className="block w-full resize-y rounded-lg border-0 bg-transparent px-2 py-1.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#25D366]/60 disabled:opacity-70"
             />
           </div>
           <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-500">
-            <span>Demo sample data hai, real client data nahi.</span>
+            <span>Demo sample data only, not real client data.</span>
             <span className="shrink-0 tabular-nums">
               {text.length}/{MAX_ORDER_TEXT_LENGTH}
             </span>
@@ -456,7 +485,7 @@ export default function DemoApp() {
               <div>
                 <h2 className="text-base font-semibold">AI Extracted Order</h2>
                 <p className="text-xs text-slate-500">
-                  Human check karega, phir system record karega
+                  Human reviews, then the system records
                 </p>
               </div>
             </div>
@@ -491,20 +520,37 @@ export default function DemoApp() {
                 <SparkIcon />
               </span>
               <p className="mt-3 text-sm font-medium text-slate-800">
-                Sample order choose karein ya apna order paste karein
+                Pick a sample order or paste your own order
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Extract Order dabayein aur AI ko order read karne dein.
+                Click Extract Order and let AI read it.
               </p>
             </div>
           )}
 
           {!loading && extraction && order && (
             <div className="mt-3 flex-1">
-              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ring-1 ${
+                    extraction.source === "ai"
+                      ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                      : "bg-amber-50 text-amber-800 ring-amber-200"
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      extraction.source === "ai" ? "bg-emerald-500" : "bg-amber-500"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {extraction.source === "ai"
+                    ? "Live AI extraction"
+                    : "Demo fallback, AI unavailable"}
+                </span>
                 {editable ? (
                   <p className="text-[11px] font-semibold text-indigo-600">
-                    Approve karne se pehle edit kar sakte hain
+                    You can edit fields before approving
                   </p>
                 ) : (
                   <p className="text-[11px] font-semibold text-slate-500">
@@ -519,7 +565,7 @@ export default function DemoApp() {
                   className="mt-2 rounded-xl border border-amber-300 bg-amber-50 p-3"
                 >
                   <p className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
-                    <WarnIcon /> Human check karein
+                    <WarnIcon /> Human review needed
                   </p>
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs leading-relaxed text-amber-900">
                     {order.warnings.map((warning, index) => (
@@ -785,7 +831,7 @@ export default function DemoApp() {
               </dl>
             ) : (
               <p className="text-sm text-slate-500">
-                Approval ke liye pehle order extract karein.
+                Extract an order first to enable approval.
               </p>
             )}
           </div>
@@ -795,8 +841,8 @@ export default function DemoApp() {
               role="status"
               className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-sm font-medium text-emerald-800"
             >
-              Order approved and recorded{activeSavedId ? ` as ${activeSavedId}` : ""}. Saved list
-              mein neeche show ho gaya hai.
+              Order approved and recorded{activeSavedId ? ` as ${activeSavedId}` : ""}. It now
+              appears in Saved Orders below.
             </p>
           )}
           {status === "Rejected" && (
@@ -834,7 +880,7 @@ export default function DemoApp() {
               Clear
             </button>
             <p className="text-center text-[11px] leading-relaxed text-slate-500">
-              AI order ko direct save nahi karta. Approve ke baad hi system order record karta hai.
+              AI never saves an order directly. The system records it only after human approval.
             </p>
           </div>
         </article>
@@ -870,7 +916,7 @@ export default function DemoApp() {
 
           {saved.length === 0 ? (
             <p className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
-              Abhi koi saved order nahi. Order extract karein, check karein, aur Approve dabayein.
+              No saved orders yet. Extract an order, review it, and click Approve.
             </p>
           ) : (
             <ul className="mt-4 grid gap-3 lg:grid-cols-2">
@@ -954,7 +1000,7 @@ export default function DemoApp() {
       </div>
 
       {toast && (
-        <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center sm:inset-x-auto sm:right-6 sm:justify-end">
+        <div className="pointer-events-none fixed inset-x-4 top-20 z-50 flex justify-center sm:inset-x-auto sm:bottom-6 sm:right-6 sm:top-auto sm:justify-end">
           <div
             role="status"
             aria-live="polite"

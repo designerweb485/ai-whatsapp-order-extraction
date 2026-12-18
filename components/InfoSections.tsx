@@ -1,6 +1,7 @@
 import {
   CALL_URL,
   EMAIL_URL,
+  LINKEDIN_RECOMMENDATION_URL,
   PORTFOLIO_CASE_STUDY_URL,
   PORTFOLIO_URL,
 } from "@/lib/links";
@@ -261,10 +262,27 @@ export default function InfoSections() {
             success.”
           </blockquote>
           <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 sm:text-sm">
-            <span>
-              <span className="font-semibold text-white">Iqra Anwar</span> · LinkedIn
-              Recommendation
-            </span>
+            <a
+              href={LINKEDIN_RECOMMENDATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1.5 font-semibold text-white underline decoration-white/25 underline-offset-4 transition hover:text-indigo-200 hover:decoration-indigo-300/60"
+            >
+              Iqra Anwar, LinkedIn Recommendation
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:text-indigo-200"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7" />
+                <path d="M8 7h9v9" />
+              </svg>
+            </a>
             <a
               href={PORTFOLIO_CASE_STUDY_URL}
               target="_blank"

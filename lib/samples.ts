@@ -8,7 +8,7 @@ export const SAMPLE_ORDERS: SampleOrder[] = [
   {
     id: "grocery",
     label: "Grocery order",
-    text: "Assalamualaikum, Ahmed from Lahore. 10 packs Sugar 1kg Rs 250 each, 5 bottles Cooking Oil 5L Rs 1050 each. Delivery Gulberg Lahore. Total confirm kar dein.",
+    text: "Assalamualaikum, Ahmed from Lahore. Phone 0300-1234567. 10 Sugar 1kg Rs 250 each, 5 Cooking Oil 5L Rs 1050 each. Delivery Gulberg Lahore. Total confirm kar dein.",
   },
   {
     id: "tissue",
